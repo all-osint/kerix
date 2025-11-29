@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>керикс судимый</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #0f0;
+            overflow-x: hidden;
+        }
+
+        /* Анимация фона */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #000 25%, #001a00 25%, #001a00 50%, #000 50%, #000 75%, #001a00 75%, #001a00);
+            background-size: 40px 40px;
+            animation: bgMove 20s linear infinite;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            gap: 30px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-left: 2px solid #0f0;
+            border-bottom: 2px solid #0f0;
+        }
+
+        nav a {
+            color: #0f0;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0ff;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Секции */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        h1, h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #0f0;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+            98% { transform: translate(2px, 2px); }
+        }
+
+        /* Стрелка вниз */
+        .arrow-down {
+            font-size: 3em;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Кнопки */
+        .btn {
+            background: transparent;
+            border: 2px solid #0f0;
+            color: #0f0;
+            padding: 15px 40px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #0f0;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        /* Таблица прайса */
+        .price-table {
+            background: rgba(0, 50, 0, 0.2);
+            border: 2px solid #0f0;
+            padding: 30px;
+            margin: 30px 0;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+        }
+
+        .currency-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            border: 2px solid #0f0;
+            color: #0f0;
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+
+        .price-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #0f0;
+        }
+
+        .price-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .price-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .info-icon {
+            cursor: help;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .tooltip {
+            visibility: hidden;
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            border: 1px solid #0f0;
+            padding: 10px;
+            white-space: nowrap;
+            z-index: 100;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .info-icon:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .price-value {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Троль лист */
+        .troll-list {
+            background: rgba(0, 50, 0, 0.2);
+            border: 2px solid #0f0;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .troll-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #0f0;
+            align-items: center;
+        }
+
+        .troll-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 2px solid #0f0;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            h1, h2 {
+                font-size: 2em;
+            }
+
+            .price-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .currency-selector {
+                position: static;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .price-table {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .price-row {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#project">Проект</a>
+        <a href="#price">Прайс</a>
+        <a href="#tiktok">Тик Ток</a>
+        <a href="#trolllist">Троль Лист</a>
+    </nav>
+
+    <section id="project">
+        <h1>МОЙ ПРОЕКТ</h1>
+        <a href="https://t.me/allkvart" class="btn" target="_blank">PROJECT</a>
+        <div class="arrow-down" onclick="document.getElementById('price').scrollIntoView({behavior: 'smooth'})">↓</div>
+    </section>
+
+    <section id="price">
+        <h2>ПРАЙС</h2>
+        <div class="price-table">
+            <select class="currency-selector" id="currency" onchange="updatePrices()">
+                <option value="rub">₽</option>
+                <option value="usd">$</option>
+                <option value="star">⭐</option>
+            </select>
+
+            <div class="price-row">
+                <div class="price-item">
+                    <div class="price-title">
+                        ДОКС
+                        <span class="info-icon">
+                            🛈
+                            <span class="tooltip">найду информацию о человеке</span>
+                        </span>
+                    </div>
+                    <div class="price-value">зависит от сложности</div>
+                </div>
+
+                <div class="price-item">
+                    <div class="price-title">
+                        ДОЗВОН
+                        <span class="info-icon">
+                            🛈
+                            <span class="tooltip">дозвоню обидчику, скамеру</span>
+                        </span>
+                    </div>
+                    <div class="price-value" id="call-price">
+                        звонок: 100₽<br>
+                        на видео: 150₽
+                    </div>
+                </div>
+
+                <div class="price-item">
+                    <div class="price-title">
+                        ИЗВИНЕНИЯ
+                        <span class="info-icon">
+                            🛈
+                            <span class="tooltip">кружок с извинениями обидчика</span>
+                        </span>
+                    </div>
+                    <div class="price-value" id="apology-price">200₽</div>
+                </div>
+
+                <div class="price-item">
+                    <div class="price-title">
+                        ДЕФ
+                        <span class="info-icon">
+                            🛈
+                            <span class="tooltip">задефаю от доксера, скамера и т.д</span>
+                        </span>
+                    </div>
+                    <div class="price-value" id="def-price">
+                        одноразовый: 50₽<br>
+                        месяц: 200₽<br>
+                        год: 500₽<br>
+                        вип: 700₽
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="https://t.me/all_osint?start=msg" class="btn" target="_blank">КУПИТЬ</a>
+    </section>
+
+    <section id="tiktok">
+        <h2>ТИК ТОК</h2>
+        <a href="https://www.tiktok.com/@all_ckam" class="btn" target="_blank">ПЕРЕЙТИ</a>
+    </section>
+
+    <section id="trolllist">
+        <h2>ТРОЛЬ ЛИСТ</h2>
+        <div class="troll-list">
+            <div class="troll-item">
+                <span>@WWWWWUYM</span>
+                <span>👎</span>
+            </div>
+            <div class="troll-item">
+                <span>@Igor437533</span>
+                <span>👎</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        принадлежит кериксу
+    </footer>
+
+    <script>
+        const prices = {
+            rub: {
+                call: 'звонок: 100₽<br>на видео: 150₽',
+                apology: '200₽',
+                def: 'одноразовый: 50₽<br>месяц: 200₽<br>год: 500₽<br>вип: 700₽'
+            },
+            usd: {
+                call: 'звонок: $1<br>на видео: $1.5',
+                apology: '$2',
+                def: 'одноразовый: $0.5<br>месяц: $2<br>год: $5<br>вип: $7'
+            },
+            star: {
+                call: 'звонок: 50⭐<br>на видео: 50⭐',
+                apology: '100⭐',
+                def: 'одноразовый: 25⭐<br>месяц: 100⭐<br>год: 300⭐<br>вип: 500⭐'
+            }
+        };
+
+        function updatePrices() {
+            const currency = document.getElementById('currency').value;
+            document.getElementById('call-price').innerHTML = prices[currency].call;
+            document.getElementById('apology-price').innerHTML = prices[currency].apology;
+            document.getElementById('def-price').innerHTML = prices[currency].def;
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
